@@ -9,6 +9,7 @@ description = "Alerte Telegram din CSV sau Google Sheets: stoc mic, facturi rest
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Dicusară Marius" }]
+license = "MIT"
 dependencies = [
     "httpx>=0.27",
 ]

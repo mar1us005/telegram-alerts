@@ -98,4 +98,4 @@ ruff check src tests
 upcoming invoices. Alerts are deduplicated in SQLite, optionally repeated, re-raised when a resolved problem returns,
 grouped into one message and split under Telegram's limit. 13 tests, CI with GitHub Actions.
 
-Autor: **Dicusară Marius**
+Autor: **Dicusară Marius** · Licență: [MIT](LICENSE)
