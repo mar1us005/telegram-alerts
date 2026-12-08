@@ -1,0 +1,29 @@
+# Exemplu de configurație. „source” poate fi un fișier CSV local sau adresa unui Google Sheet
+# publicat ca CSV (Fișier → Partajare → Publică pe web → CSV).
+title = "Alerte magazin"
+
+[rules.stoc_mic]
+type = "below"
+source = "stoc.csv"
+key = "cod"
+column = "stoc"
+limit = "stoc_minim"          # un număr fix sau numele altei coloane
+message = "{produs}: {stoc} buc. în stoc, minim {stoc_minim} (lipsesc {lipsa})"
+
+[rules.facturi_restante]
+type = "overdue"
+source = "facturi.csv"
+key = "numar"
+column = "scadenta"
+skip_if = { status = "achitat" }
+repeat_hours = 24             # reamintește o dată pe zi cât timp factura e restantă
+message = "{numar} – {client}: {suma} lei, întârziere {zile_text}"
+
+[rules.scadente_apropiate]
+type = "due_soon"
+source = "facturi.csv"
+key = "numar"
+column = "scadenta"
+days = 3
+skip_if = { status = "achitat" }
+message = "{numar} – {client}: {suma} lei, scadentă: {zile_text}"
